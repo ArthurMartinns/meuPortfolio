@@ -11,7 +11,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Ativar tema ${nextThemeLabel}`}
       title={`Ativar tema ${nextThemeLabel}`}
-      className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="ml-3 inline-flex size-11 items-center justify-center rounded-full bg-card hover:text-accent"
     >
       {isDark ? (
         <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
