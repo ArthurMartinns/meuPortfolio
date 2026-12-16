@@ -66,6 +66,7 @@
   );
   --color-muted: var(--muted-foreground);
   --color-on-accent: var(--on-primary);
+  --spacing-section-start: clamp(72px, 8vw, 115px);
   --spacing-section-end: clamp(80px, 9vw, 140px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -189,6 +190,9 @@ a {
 
 @utility wrap {
   @apply mx-auto w-[90%] max-w-[1120px];
+}
+@utility section-heading {
+  @apply text-[clamp(27px,3vw,38px)] tracking-[-0.045em];
 }
 @utility link {
   @apply flex min-h-11 w-fit items-center gap-1.5 text-[15px] font-[580] hover:text-accent;

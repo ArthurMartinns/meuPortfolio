@@ -10,7 +10,7 @@ const navigation = [
   { label: 'Início', href: '#inicio' },
   { label: 'Sobre', href: '#sobre' },
   { label: 'Projetos', href: '#projetos' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'GitHub', href: '#github' },
   { label: 'Contato', href: '#contato' },
 ]
 

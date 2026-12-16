@@ -4,7 +4,7 @@ import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Hero } from './sections/Hero'
 import { Projects } from './sections/Projects'
-import { Skills } from './sections/Skills'
+import { GitHubActivity } from './sections/GitHubActivity'
 
 function App() {
   return (
@@ -15,7 +15,9 @@ function App() {
       </main>
       <About/>
       <Projects/>
-      <Skills/>
+      <div className="wrap pt-section-start pb-section-end" id="github">
+        <GitHubActivity />
+      </div>
       <Contact/>
       <Footer />
     </div>
