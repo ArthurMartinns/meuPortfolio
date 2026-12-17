@@ -13,52 +13,33 @@
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
-  src: url('./assets/fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+  src: url('./assets/fonts/source-serif-4-latin-wght-normal.woff2')
+    format('woff2');
 }
 
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-
-:root,
-[data-theme='light'] {
-  --background: #f2f2f2;
-  --foreground: #0d0d0d;
-  --muted-foreground: #626262;
-  --card: #ffffff;
-  --background-secondary: #e5e5e5;
-  --on-background-secondary: #0d0d0d;
-  --border: #d5d5d5;
-  --primary: #1746a2;
-  --secondary: #355784;
-  --highlight: #8c8c8c;
-  --on-primary: #f2f2f2;
-  --on-secondary: #f2f2f2;
-  --primary-hover: #10367f;
-  --focus-ring: #1746a2;
-  --accent: var(--primary);
-  --accent-alternative: var(--secondary);
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Source Serif 4', Georgia, serif;
+:root {
+  --background: #fff;
+  --foreground: #141519;
+  --muted-foreground: #535760;
+  --primary: #2359d9;
+  --on-primary: white;
+  --card: #f4f5f7;
+  --border: #e0e3e9;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Source Serif 4', Georgia, serif;
 }
-
 [data-theme='dark'] {
-  --background: #0d0d0d;
-  --foreground: #f2f2f2;
-  --muted-foreground: #b8b8b8;
-  --card: #191919;
-  --background-secondary: #262626;
-  --on-background-secondary: #f2f2f2;
-  --border: #383838;
-  /* Lighter blues keep text, icons and controls readable on dark surfaces. */
-  --primary: #8ab4f8;
-  --secondary: #9bb5d9;
-  --highlight: #8c8c8c;
-  --on-primary: #0d0d0d;
-  --on-secondary: #0d0d0d;
-  --primary-hover: #aecbfa;
-  --focus-ring: #8ab4f8;
+  --background: #131418;
+  --foreground: #fafafa;
+  --muted-foreground: #b9bec9;
+  --primary: #93b7ff;
+  --on-primary: #101114;
+  --card: #22242a;
+  --border: #363941;
 }
-
 @theme inline {
+  --font-display: var(--font-heading);
+  --color-background: var(--background);
   --color-outline: color-mix(
     in srgb,
     var(--muted-foreground) 45%,
@@ -68,92 +49,20 @@
   --color-on-accent: var(--on-primary);
   --spacing-section-start: clamp(72px, 8vw, 115px);
   --spacing-section-end: clamp(80px, 9vw, 140px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--primary);
   --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-alternative: var(--accent-alternative);
-  --color-background-secondary: var(--background-secondary);
-  --color-on-background-secondary: var(--on-background-secondary);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-highlight: var(--highlight);
-  --color-on-primary: var(--on-primary);
-  --color-on-secondary: var(--on-secondary);
-  --color-primary-hover: var(--primary-hover);
-  --color-focus-ring: var(--focus-ring);
-  --font-sans: var(--font-body);
-  --font-serif: var(--font-display);
 }
-
-html {
-  color-scheme: light;
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-}
-
-html[data-theme='dark'] {
-  color-scheme: dark;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body);
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-
-::selection {
-  background: var(--secondary);
-  color: var(--on-secondary);
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  body {
-    transition: none;
-  }
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) transparent;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar {
-  width: 11px;
-}
-
-::-webkit-scrollbar-thumb {
-  border: 4px solid var(--background);
-  max-height: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--accent) 75%, transparent);
-}
-
 @theme {
+  --animate-arrive: arrive 520ms ease-out;
   --animate-menu: open-menu 180ms ease-out;
+  @keyframes arrive {
+    from {
+      opacity: 0.55;
+      translate: 0 8px;
+    }
+  }
   @keyframes open-menu {
     from {
       opacity: 0;
@@ -163,6 +72,13 @@ a {
 }
 
 @layer base {
+  html {
+    @apply scroll-pt-24 motion-safe:scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground tracking-[-0.018em];
+    font-family: var(--font-body);
+  }
   button {
     @apply cursor-pointer;
   }
@@ -178,6 +94,9 @@ a {
   }
   h3 {
     @apply text-[clamp(28px,2.7vw,38px)];
+  }
+  ::selection {
+    @apply text-on-accent bg-accent;
   }
   :focus-visible {
     @apply outline-3 outline-accent outline-offset-4;

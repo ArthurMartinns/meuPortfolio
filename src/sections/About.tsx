@@ -1,36 +1,124 @@
-import styles from './About.module.css'
+type Entry = {
+  period: string
+  category: string
+  organization: string
+  role: string
+  description: string
+  current?: boolean
+}
 
-const journey = [
-  { title: 'Construindo na prática', description: 'Atuação profissional desde 2024 com React, TypeScript e Node.js. Experiência que conecta o código às necessidades de quem usa.' },
-  { title: 'Profundidade no backend', description: 'Meu foco atual é Java, Spring Boot e bancos relacionais para desenvolver APIs REST com uma base bem estruturada.' },
-  { title: 'Aprender. Aplicar. Refinar.', description: 'Clean Code, SOLID e colaboração fazem parte do meu aprendizado contínuo em engenharia de software.' },
+const experience: Entry[] = [
+  {
+    period: 'Atualmente',
+    category: 'Trabalho',
+    organization: 'TOTVS',
+    role: 'QA & AI',
+    description:
+      'Hoje combino minha experiência em desenvolvimento com o trabalho em qualidade de software e inteligência artificial.',
+    current: true,
+  },
+  {
+    period: 'Jan 2025 – Jul 2026',
+    category: 'Trabalho',
+    organization: 'P. Avelar Engenharia',
+    role: 'Desenvolvedor front-end júnior',
+    description:
+      'Criei interfaces com React e TypeScript para sistemas de engenharia, arquitetura e urbanismo. Também integrei APIs REST e desenvolvi funcionalidades em Node.js.',
+  },
+  {
+    period: 'Jan 2024 – Jan 2025',
+    category: 'Estágio',
+    organization: 'P. Avelar Engenharia',
+    role: 'Estagiário de TI',
+    description:
+      'Investiguei falhas em aplicações internas e participei de correções, testes e documentação.',
+  },
 ]
+
+const education: Entry[] = [
+  {
+    period: 'Conclusão prevista em 2028',
+    category: 'Graduação',
+    organization: 'PUC Minas',
+    role: 'Engenharia de Software',
+    description:
+      'Curso o bacharelado com interesse em arquitetura de software, computação em nuvem e segurança.',
+  },
+  {
+    period: '2022 – 2024',
+    category: 'Curso técnico',
+    organization: 'Colégio COTEMIG',
+    role: 'Técnico em Tecnologia',
+    description:
+      'Aprendi lógica de programação, desenvolvimento web e mobile, infraestrutura e redes.',
+  },
+]
+
+function JourneyList({ entries }: { entries: Entry[] }) {
+  return (
+    <ol className="divide-y divide-border border-y border-border">
+      {entries.map(
+        ({ period, category, organization, role, description, current }) => (
+          <li
+            key={role}
+            className="grid grid-cols-1 gap-x-[3%] gap-y-2.5 py-[22px] min-[641px]:grid-cols-[31%_1fr] min-[641px]:py-7 min-[961px]:grid-cols-[22%_28%_1fr]"
+          >
+            <div className="flex flex-wrap justify-between gap-[5px] text-[13px] leading-[1.55] tabular-nums min-[641px]:flex-col min-[641px]:justify-start min-[641px]:text-[14px] min-[641px]:max-[961px]:row-span-2">
+              <span
+                className={
+                  current
+                    ? 'inline-flex items-center gap-2 font-[550] text-accent before:size-[7px] before:rounded-full before:bg-current'
+                    : undefined
+                }
+              >
+                {period}
+              </span>
+              <span className="text-muted">{category}</span>
+            </div>
+            <div>
+              <h3 className="text-[18px] leading-tight tracking-[-0.03em]">
+                {organization}
+              </h3>
+              <p className="mt-1 text-[15px] leading-[1.55] text-pretty text-muted">
+                {role}
+              </p>
+            </div>
+            <p className="text-[15px] leading-[1.55] text-pretty">
+              {description}
+            </p>
+          </li>
+        ),
+      )}
+    </ol>
+  )
+}
 
 export function About() {
   return (
-    <section id="sobre" aria-labelledby="about-title">
-      <div className="mx-auto max-w-6xl px-5 py-16 min-[762px]:px-6 min-[762px]:py-24">
-        <h2 id="about-title" className="mt-0 mb-8 font-serif text-[clamp(34px,4vw,48px)] leading-[1.1] font-medium tracking-[-.035em] text-foreground min-[762px]:mb-10">Sobre mim<span className="text-primary">.</span></h2>
-        <div className="grid grid-cols-1 items-start gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[900px]:gap-20">
-          <div className={`${styles.reveal} min-w-0`}>
-            <div className="max-w-[52ch] text-base leading-[1.8] text-foreground min-[762px]:text-[17px]">
-              <p className="mt-0 mb-5">Sou Arthur, estudante de Engenharia de Software na PUC Minas. Gosto de conectar a lógica de uma solução à experiência de quem a utiliza.</p>
-              <p className="m-0">Minha trajetória passa pelas interfaces e se aprofunda no backend. Busco construir software com clareza, cuidado e espaço para evoluir.</p>
-            </div>
-          </div>
-          <ol className={`${styles.reveal} m-0 list-none p-0`} aria-label="Experiência, foco atual e aprendizado">
-              {journey.map((item, index) => (
-                <li key={item.title} className="relative grid grid-cols-[36px_minmax(0,1fr)] gap-4 pb-8 last:pb-0 not-last:before:absolute not-last:before:top-10 not-last:before:bottom-1 not-last:before:left-[17px] not-last:before:w-0.5 not-last:before:bg-primary/20 not-last:before:content-['']">
-                  <span className="grid size-9 place-items-center rounded-full bg-primary/10 text-base font-semibold text-primary" aria-hidden="true">{index + 1}</span>
-                  <div className="pt-1">
-                    <h3 className="mt-0 mb-2 text-[17px] leading-[1.4] font-semibold tracking-[-.015em] text-primary">{item.title}</h3>
-                    <p className="m-0 max-w-[52ch] text-base leading-[1.7] text-foreground">{item.description}</p>
-                  </div>
-                </li>
-              ))}
-          </ol>
-        </div>
+    <div id="sobre" className="bg-card pt-section-start pb-section-end">
+      <div className="wrap">
+        <section aria-labelledby="experience-title">
+          <h2
+            className="section-heading mb-[22px] min-[641px]:mb-8"
+            id="experience-title"
+          >
+            Experiência
+          </h2>
+          <JourneyList entries={experience} />
+        </section>
+        <section
+          className="mt-[clamp(40px,5vw,64px)]"
+          aria-labelledby="education-title"
+        >
+          <h2
+            className="section-heading mb-[22px] min-[641px]:mb-8"
+            id="education-title"
+          >
+            Formação
+          </h2>
+          <JourneyList entries={education} />
+        </section>
       </div>
-    </section>
+    </div>
   )
 }
