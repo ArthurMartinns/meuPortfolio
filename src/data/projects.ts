@@ -31,16 +31,6 @@ export const projects: Project[] = [
       'Criei uma ferramenta que analisa páginas públicas e indica quais elementos têm problemas de acessibilidade, com detalhes sobre o impacto de cada ocorrência.',
     decision:
       'Separei a análise em um processo Node.js que executa o axe-core no Chromium. A API salva os relatórios para comparar o que surgiu ou foi resolvido entre duas análises.',
-    stack: 'Spring Boot · Node.js · axe-core · React',
-  },
-  {
-    name: 'Library API',
-    repository: 'libraryAPI',
-    status: 'Em desenvolvimento',
-    description:
-      'Para organizar o acervo de uma biblioteca, estou desenvolvendo uma API REST com cadastro de autores, livros e usuários e busca por ISBN, título ou gênero.',
-    decision:
-      'Centralizei o tratamento de erros para manter as respostas de validação consistentes entre os endpoints.',
-    stack: 'Java · Spring Boot · PostgreSQL',
+    stack: 'Java · Spring Boot · React · Node.js · PostgreSQL · axe-core',
   },
 ]
