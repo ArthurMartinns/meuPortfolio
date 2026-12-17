@@ -8,8 +8,8 @@ const socialLink =
 
 const navigation = [
   { label: 'Início', href: '#inicio' },
-  { label: 'Sobre', href: '#sobre' },
   { label: 'Projetos', href: '#projetos' },
+  { label: 'Sobre', href: '#sobre' },
   { label: 'GitHub', href: '#github' },
   { label: 'Contato', href: '#contato' },
 ]

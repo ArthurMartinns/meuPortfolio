@@ -1,31 +1,124 @@
-import { ArrowUpRight } from 'lucide-react'
-import monviFlowImage from '../assets/monviFlowImage.png'
+import { ArrowUpRight, Expand, X } from 'lucide-react'
+import { useRef } from 'react'
+import { projects } from '../data/projects'
+import type { Project } from '../types/project'
 
+function Preview({ project }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  if (!project.image) return null
+  const imageProps = {
+    ...project.image,
+    loading: 'lazy',
+    decoding: 'async',
+  } as const
+  return (
+    <>
+      <button
+        className="group relative mb-[22px] grid aspect-[1.7] w-full items-start overflow-hidden rounded-[15px] px-[7%] pt-[9%] md:mb-7 md:rounded-[22px] bg-[#d5efe6] group-nth-2/project:bg-[#dfe7ff]"
+        aria-label={'Ampliar captura de ' + project.name}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <img
+          {...imageProps}
+          className="w-full rounded-[9px] motion-safe:transition-transform motion-safe:duration-350 motion-safe:group-hover:scale-[1.035]"
+        />
+        <Expand
+          className="absolute top-1.5 right-2 w-[15px] text-[#18222b] md:top-2.5 md:right-4 md:w-[18px]"
+          size={18}
+          aria-hidden="true"
+        />
+      </button>
+      <dialog
+        className="m-auto max-h-[95dvh] max-w-[94vw] bg-transparent text-foreground backdrop:bg-[#000b]"
+        ref={dialog}
+        aria-label={project.name}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close()
+        }}
+      >
+        <button
+          className="mb-2.5 ml-auto grid size-11 place-items-center rounded-full bg-background"
+          aria-label="Fechar captura"
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+        <img {...imageProps} className="max-h-[80dvh] object-contain" />
+      </dialog>
+    </>
+  )
+}
 export function Projects() {
   return (
-    <section id="projetos" aria-labelledby="projects-title">
-      <div className="mx-auto max-w-6xl px-5 py-16 min-[762px]:px-6 min-[762px]:py-24">
-        <h2 id="projects-title" className="mt-0 mb-9 font-serif text-[clamp(34px,4vw,48px)] leading-[1.1] font-medium tracking-[-.035em] text-foreground min-[762px]:mb-10">Meus projetos<span className="text-primary">.</span></h2>
-        <article className="grid overflow-hidden rounded-3xl border border-primary/30 bg-card min-[900px]:grid-cols-2" aria-labelledby="monviflow-title">
-          <img src={monviFlowImage} alt="Tela do MonviFlow com painel de finanças pessoais" width={1440} height={900} loading="lazy" decoding="async" className="block aspect-[16/10] h-full w-full object-cover object-top" />
-          <div className="flex min-w-0 flex-col p-6 min-[762px]:p-8">
-            <p className="mt-0 mb-3 text-sm font-medium text-secondary">Aplicação full stack · Projeto em destaque</p>
-            <h3 id="monviflow-title" className="m-0 font-serif text-[clamp(30px,3vw,40px)] leading-[1.1] font-medium tracking-[-.03em] text-foreground">MonviFlow</h3>
-            <p className="mt-4 mb-0 text-base leading-[1.7] text-foreground">Uma aplicação para reunir contas, receitas, despesas e orçamentos em uma visão clara das finanças pessoais.</p>
-            <dl className="mt-6 mb-0 grid gap-4 text-sm leading-[1.6] text-foreground">
-              <div><dt className="font-semibold text-primary">O problema</dt><dd className="m-0">Entender para onde o dinheiro vai e acompanhar limites por categoria.</dd></div>
-              <div><dt className="font-semibold text-primary">A solução</dt><dd className="m-0">Painel com saldos, gráficos e histórico; lançamentos com filtros e orçamentos mensais com alertas.</dd></div>
-              <div><dt className="font-semibold text-primary">Uma decisão técnica</dt><dd className="m-0">Os filtros da aplicação web ficam na URL para que uma consulta possa ser compartilhada ou retomada.</dd></div>
-            </dl>
-            <ul className="mt-6 mb-0 flex list-none flex-wrap gap-2 p-0" aria-label="Tecnologias de MonviFlow">
-              {['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL'].map(technology => <li key={technology} className="rounded-full bg-primary/8 px-3 py-1.5 text-sm leading-[1.5] text-primary">{technology}</li>)}
-            </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 py-3 text-base font-medium text-on-primary no-underline transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring" href="https://monvi-flow.vercel.app/" target="_blank" rel="noopener noreferrer">Testar aplicação <ArrowUpRight size={18} aria-hidden="true" /></a>
-              <a className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-primary px-5 py-3 text-base font-medium text-primary no-underline transition-colors hover:bg-primary/8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring" href="https://github.com/ArthurMartinns/monvi-flow" target="_blank" rel="noopener noreferrer">Ver código <ArrowUpRight size={18} aria-hidden="true" /></a>
+    <section
+      className="wrap pb-section-end"
+      id="projetos"
+      aria-labelledby="projects-title"
+    >
+      <div className="mb-4 flex flex-col items-start justify-between md:mb-8 md:flex-row md:items-center">
+        <h2 id="projects-title">Projetos selecionados</h2>
+        <a
+          className="link"
+          href="https://github.com/ArthurMartinns?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Todos no GitHub <ArrowUpRight />
+        </a>
+      </div>
+      <div className="grid grid-cols-1 gap-9 md:grid-cols-2 md:gap-x-8 md:gap-y-10">
+        {projects.map((project) => (
+          <article
+            key={project.repository}
+            className={
+              project.image
+                ? 'group/project flex min-w-0 flex-col'
+                : 'col-span-full grid grid-cols-1 gap-3 pt-[30px] md:grid-cols-[1fr_2.4fr_auto] md:gap-[5%] md:pt-10'
+            }
+          >
+            <Preview project={project} />
+            <div>
+              <h3>{project.name}</h3>
+              {project.status && (
+                <strong className="mt-3 block text-[14px] text-accent">
+                  {project.status}
+                </strong>
+              )}
             </div>
-          </div>
-        </article>
+            <div className="leading-[1.6] text-muted md:text-[17px]">
+              <p className={project.image ? 'my-3' : 'mb-3'}>
+                {project.description}
+              </p>
+              <p className="my-3">{project.decision}</p>
+              <p className="mx-auto mt-5 mb-2 text-[14px] font-[520] text-foreground">
+                {project.stack}
+              </p>
+            </div>
+            <div
+              className={`flex flex-wrap items-center gap-5 ${project.image ? 'mt-auto' : 'self-start'}`}
+            >
+              {project.demo && (
+                <a
+                  className="link"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver demonstração <ArrowUpRight />
+                </a>
+              )}
+              <a
+                className="link"
+                href={'https://github.com/ArthurMartinns/' + project.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={'Ver código de ' + project.name}
+              >
+                Ver código <ArrowUpRight />
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )
