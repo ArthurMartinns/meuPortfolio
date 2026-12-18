@@ -1,6 +1,7 @@
 import type { Project } from '../types/project'
 import monvi from '../assets/monviFlowImage.png'
 import clear from '../assets/clear-access.png'
+import releaseboard from '../assets/releaseboard.png'
 
 export const projects: Project[] = [
   {
@@ -32,5 +33,21 @@ export const projects: Project[] = [
     decision:
       'Separei a análise em um processo Node.js que executa o axe-core no Chromium. A API salva os relatórios para comparar o que surgiu ou foi resolvido entre duas análises.',
     stack: 'Java · Spring Boot · React · Node.js · PostgreSQL · axe-core',
+  },
+  {
+    name: 'ReleaseBoard',
+    repository: 'ReleaseBoard',
+    status: 'Em desenvolvimento',
+    image: {
+      src: releaseboard,
+      alt: 'Painel de demonstração do ReleaseBoard com quatro repositórios, nove PRs aprovados, três com pendências e uma lista de avaliações recentes.',
+      width: 1440,
+      height: 960,
+    },
+    description:
+      'Criei o ReleaseBoard para responder a uma pergunta durante a revisão de código: quais testes ainda faltam neste pull request?',
+    decision:
+      'Usei os arquivos alterados e as regras de cada repositório para definir quais verificações cobrar. O relatório mostra quais já têm evidência e quais ainda precisam de registro.',
+    stack: 'Java · Spring Boot · React · PostgreSQL',
   },
 ]

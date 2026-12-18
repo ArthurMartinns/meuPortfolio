@@ -14,7 +14,7 @@ function Preview({ project }: { project: Project }) {
   return (
     <>
       <button
-        className="group relative mb-[22px] grid aspect-[1.7] w-full items-start overflow-hidden rounded-[15px] px-[7%] pt-[9%] md:mb-7 md:rounded-[22px] bg-[#d5efe6] group-nth-2/project:bg-[#dfe7ff]"
+        className="group relative mb-[22px] grid aspect-[1.7] w-full items-start overflow-hidden rounded-[15px] px-[7%] pt-[9%] md:mb-7 md:rounded-[22px] bg-[#d5efe6] group-nth-2/project:bg-[#dfe7ff] group-nth-3/project:bg-[#f5dfce]"
         aria-label={'Ampliar captura de ' + project.name}
         onClick={() => dialog.current?.showModal()}
       >

@@ -10,12 +10,6 @@ const heading =
 const profileLink =
   'flex min-h-11 items-center gap-[5px] text-[14px] text-muted hover:text-accent'
 const profile = 'https://github.com/ArthurMartinns'
-const summaries: Record<string, string> = {
-  'monvi-flow': 'Controle de contas, gastos e orçamentos pessoais.',
-  'clear-access': 'Análise de acessibilidade de páginas web.',
-  meuPortfolio: 'Meu portfólio em React e TypeScript.',
-  locadora: 'Estudo de testes com JUnit e Mockito.',
-}
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' })
 const months = [
   'jan',
@@ -220,11 +214,8 @@ export function GitHubActivity() {
               rel="noopener noreferrer"
             >
               <strong className="font-[550] wrap-anywhere">{repo.name}</strong>
-              <span
-                className="col-span-full row-start-2 text-[14px] wrap-anywhere text-muted md:col-auto md:row-auto md:truncate md:text-[15px]"
-                title={repo.description ?? undefined}
-              >
-                {summaries[repo.name] ?? repo.description}
+              <span className="col-span-full row-start-2 text-[14px] wrap-anywhere text-muted md:col-auto md:row-auto md:text-[15px]">
+                {repo.description?.trim() || 'Sem descrição no GitHub.'}
               </span>
               <span className="text-right text-[13px] text-muted">
                 {repo.language}
